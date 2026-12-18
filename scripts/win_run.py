@@ -5,16 +5,14 @@ import os
 import runpy
 import sys
 
-JAZZY = os.environ.get(
-    "ISAAC_JAZZY",
-    "c:/isaaclab/.venv/lib/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy",
-)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _jazzy
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-os.add_dll_directory(JAZZY + "/lib")
-os.environ["PATH"] = JAZZY + "/lib" + os.pathsep + os.environ.get("PATH", "")
+_jazzy.setup()
+os.environ["PATH"] = _jazzy.JAZZY + "/lib" + os.pathsep + os.environ.get("PATH", "")
 os.environ.setdefault("RMW_IMPLEMENTATION", "rmw_fastrtps_cpp")
-sys.path.append(JAZZY + "/rclpy")
 sys.path.insert(0, ROOT)
 
 module = sys.argv[1]

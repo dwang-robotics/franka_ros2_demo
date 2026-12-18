@@ -2,12 +2,10 @@
 import os
 import sys
 
-JAZZY = os.environ.get(
-    "ISAAC_JAZZY",
-    "c:/isaaclab/.venv/lib/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy",
-)
-os.add_dll_directory(JAZZY + "/lib")
-sys.path.append(JAZZY + "/rclpy")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _jazzy
+
+_jazzy.setup()
 
 import launch
 from launch.launch_description_sources import PythonLaunchDescriptionSource
