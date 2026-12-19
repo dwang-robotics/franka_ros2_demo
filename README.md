@@ -9,6 +9,10 @@ A Franka Panda in NVIDIA Isaac Sim, driven from ROS 2 (Jazzy): a Python node sen
   image_saver   /joint_states, /clock, /camera/image_raw        OmniGraph ROS 2 bridge)
 ```
 
+![The simulated Franka waving, recorded from the sim camera over ROS 2](docs/wave.gif)
+
+Recorded from `/camera/image_raw` while the `wave` node drives the arm. Full 20 s clip: [docs/wave.mp4](docs/wave.mp4). To record your own, with the sim and `wave` running: `python scripts\record_demo.py out.mp4 20` (needs `ffmpeg` on PATH).
+
 ## What it does
 - `sim/franka_camera_bridge.py` loads the Franka Panda, builds OmniGraph ROS 2 bridge graphs, and publishes `/joint_states`, `/clock` and `/camera/image_raw` (640x480 rgb8). It subscribes to `/joint_command` and drives the arm with an articulation controller.
 - `wave` node: publishes a slow sine wave on joints 1 and 4 to `/joint_command` at 50 Hz and logs commanded vs. measured angle once a second.
